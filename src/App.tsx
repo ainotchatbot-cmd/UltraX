@@ -262,6 +262,11 @@ export default function App() {
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (showReserve) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('button, a, input, textarea, [data-no-swipe="true"]')) {
+      swipeStartRef.current = null;
+      return;
+    }
     swipeStartRef.current = { x: e.clientX, y: e.clientY };
     lastDragStepRef.current = 0;
   };
@@ -363,12 +368,12 @@ export default function App() {
       <AtmosphericStage accentHex={ambientAccentHex} maskedHalo={isFullBleedVisual} />
 
       {/* CONCEPT-STORE THREE-ZONE TOP BAR */}
-      <header className="relative z-30 h-14 sm:h-16 shrink-0 bg-gradient-to-b from-[#050608]/95 via-[#050608]/80 to-transparent">
-        <div className="max-w-[1600px] mx-auto h-full px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-4 sm:gap-8">
+      <header className="relative z-30 shrink-0 bg-gradient-to-b from-[#050608]/95 via-[#050608]/85 to-transparent">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-4 gap-y-1.5 sm:gap-8">
           <button
             type="button"
             onClick={() => setStageMode('master360')}
-            className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer group"
+            className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer group order-1"
           >
             <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-white/15 inline-flex items-center justify-center shrink-0">
               <ResilientImage
@@ -378,14 +383,14 @@ export default function App() {
                 className="w-full h-full object-cover"
               />
             </span>
-            <span className="font-display text-xs sm:text-sm md:text-base font-semibold tracking-[0.28em] sm:tracking-[0.38em] uppercase text-[#F5F6F8] group-hover:text-[#D6C2A3] transition-colors">
+            <span className="font-display text-xs sm:text-sm md:text-base font-semibold tracking-[0.26em] sm:tracking-[0.38em] uppercase text-[#F5F6F8] group-hover:text-[#D6C2A3] transition-colors">
               ASTRAEON
             </span>
           </button>
 
           <nav
             aria-label="Concept store navigation"
-            className="flex items-center gap-3.5 sm:gap-8 text-[10px] sm:text-xs font-medium tracking-[0.16em] uppercase overflow-x-auto no-scrollbar"
+            className="w-full sm:w-auto order-3 sm:order-2 flex items-center justify-between sm:justify-center gap-2 sm:gap-7 text-[10px] sm:text-xs font-medium tracking-[0.14em] sm:tracking-[0.16em] uppercase"
           >
             {(
               [
@@ -400,7 +405,7 @@ export default function App() {
                 key={key}
                 type="button"
                 onClick={() => setStageMode(key)}
-                className={`py-1.5 border-b transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`py-1 sm:py-1.5 border-b transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   stageMode === key
                     ? 'text-[#F5F6F8] border-[#D6C2A3]'
                     : 'text-[#7F8694] border-transparent hover:text-[#F5F6F8]'
@@ -414,7 +419,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setShowReserve(true)}
-            className="btn-raised-primary px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-md text-[10px] sm:text-xs font-semibold tracking-[0.16em] uppercase cursor-pointer tabular-nums whitespace-nowrap shrink-0"
+            className="btn-raised-primary order-2 sm:order-3 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-md text-[10px] sm:text-xs font-semibold tracking-[0.16em] uppercase cursor-pointer tabular-nums whitespace-nowrap shrink-0"
           >
             Reserve
           </button>
@@ -669,7 +674,10 @@ export default function App() {
 
                 <div className="hidden md:block w-px h-5 bg-white/[0.08] shrink-0" />
 
-                <div className="flex items-center justify-start md:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar flex-1">
+                <div
+                  data-no-swipe="true"
+                  className="flex items-center justify-start md:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar touch-pan-x flex-1"
+                >
                   {visibleDockVariants.map((variant) => {
                     const selected = variant.id === activeVariant.id;
                     return (
@@ -705,9 +713,9 @@ export default function App() {
 
         {/* STAGE 2: FLUSH CLASP & FINE CHEVRON BANDS */}
         {stageMode === 'straps' && (
-          <div className="h-full w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 flex flex-col justify-between gap-4">
-            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 items-stretch gap-4 sm:gap-6 lg:gap-8">
-              <div className="lg:col-span-5 relative h-36 sm:h-52 lg:h-full rounded-lg overflow-hidden border border-white/[0.08] bg-[#07090D] shrink-0">
+          <div className="h-full w-full max-w-[1600px] mx-auto px-3 sm:px-8 lg:px-12 py-2 sm:py-5 [@media(max-height:520px)]:py-2 flex flex-col justify-between gap-2 sm:gap-4">
+            <div className="flex-1 min-h-0 grid grid-cols-1 landscape:grid-cols-12 lg:grid-cols-12 items-stretch gap-2.5 sm:gap-5 lg:gap-8">
+              <div className="landscape:col-span-4 lg:col-span-5 relative h-24 sm:h-40 landscape:h-full lg:h-full rounded-lg overflow-hidden border border-white/[0.08] bg-[#07090D] shrink-0">
                 <ResilientImage
                   src={INTERLOCK_BANNER_DATA.image}
                   alt={INTERLOCK_BANNER_DATA.alt}
@@ -715,21 +723,21 @@ export default function App() {
                   label={INTERLOCK_BANNER_DATA.headline}
                   className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050608]/95 via-[#050608]/35 to-transparent flex flex-col justify-end p-4 sm:p-6">
-                  <p className="text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#D6C2A3]">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050608]/95 via-[#050608]/40 to-transparent flex flex-col justify-end p-3 sm:p-6 [@media(max-height:520px)]:p-3">
+                  <p className="text-[9px] sm:text-[11px] tracking-[0.22em] uppercase text-[#D6C2A3]">
                     {INTERLOCK_BANNER_DATA.subhead}
                   </p>
-                  <h1 className="font-display text-lg sm:text-3xl font-semibold tracking-[0.1em] uppercase text-[#F5F6F8] mt-1">
+                  <h1 className="font-display text-base sm:text-3xl [@media(max-height:520px)]:text-lg font-semibold tracking-[0.1em] uppercase text-[#F5F6F8] mt-0.5 sm:mt-1">
                     {INTERLOCK_BANNER_DATA.headline}
                   </h1>
-                  <p className="hidden sm:block text-xs sm:text-sm text-[#B8BEC9] leading-relaxed mt-1.5 max-w-md">
+                  <p className="hidden md:block [@media(max-height:520px)]:hidden text-xs sm:text-sm text-[#B8BEC9] leading-relaxed mt-1.5 max-w-md">
                     {INTERLOCK_BANNER_DATA.description}
                   </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-7 flex-1 min-h-0 flex flex-col justify-center">
-                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="landscape:col-span-8 lg:col-span-7 flex-1 min-h-0 flex flex-col justify-center">
+                <div className="grid grid-cols-3 [@media(orientation:landscape)_and_(max-height:520px)]:grid-cols-4 gap-1.5 sm:gap-2.5 lg:gap-3 [@media(max-height:520px)]:gap-1.5">
                   {WATCH_VARIANTS.map((variant) => {
                     const selected = variant.id === activeVariant.id;
                     return (
@@ -737,11 +745,11 @@ export default function App() {
                         key={variant.id}
                         type="button"
                         onClick={() => selectVariantById(variant.id)}
-                        className={`text-left p-2.5 sm:p-3.5 rounded-lg flex flex-col justify-between gap-2 cursor-pointer ${
+                        className={`text-left p-2 sm:p-3 lg:p-3.5 [@media(max-height:520px)]:p-1.5 rounded-lg flex flex-col justify-between gap-1.5 sm:gap-2 [@media(max-height:520px)]:gap-1 cursor-pointer ${
                           selected ? 'btn-raised-active' : 'btn-raised'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-1 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase">
+                        <div className="flex items-center justify-between gap-1 text-[8px] sm:text-[10px] tracking-[0.12em] uppercase">
                           <span className="text-[#8E95A2] truncate">
                             {SERIES_META[variant.series].shortLabel}
                           </span>
@@ -750,24 +758,24 @@ export default function App() {
                           </span>
                         </div>
 
-                        <div className="relative h-6 sm:h-8 w-full rounded-[4px] overflow-hidden border border-white/15 flex items-center bg-[#06070A]">
+                        <div className="relative h-5 sm:h-7 lg:h-8 [@media(max-height:520px)]:h-4 w-full rounded-[4px] overflow-hidden border border-white/15 flex items-center bg-[#06070A]">
                           <div
-                            className="relative flex-1 h-full flex items-center justify-evenly px-1.5 sm:px-2.5 overflow-hidden"
+                            className="relative flex-1 h-full flex items-center justify-evenly px-1 sm:px-2.5 overflow-hidden"
                             style={{ backgroundColor: variant.strapOuterHex }}
                           >
                             {[0, 1, 2, 3, 4].map((slot) => (
                               <span
                                 key={slot}
-                                className="h-3 sm:h-4 w-1 sm:w-1.5 -skew-x-24 rounded-[1px] border border-black/30"
+                                className="h-2.5 sm:h-4 [@media(max-height:520px)]:h-2 w-1 sm:w-1.5 -skew-x-24 rounded-[1px] border border-black/30"
                                 style={{ backgroundColor: variant.strapCoreHex }}
                               />
                             ))}
                           </div>
-                          <div className="w-5 sm:w-8 h-full bg-gradient-to-b from-[#AEB5C2] via-[#7A818E] to-[#525763] border-l border-black/45 shrink-0" />
+                          <div className="w-4 sm:w-7 lg:w-8 h-full bg-gradient-to-b from-[#AEB5C2] via-[#7A818E] to-[#525763] border-l border-black/45 shrink-0" />
                         </div>
 
                         <div className="min-w-0">
-                          <div className="font-display text-[10px] sm:text-xs font-semibold tracking-[0.12em] uppercase text-[#F5F6F8] truncate">
+                          <div className="font-display text-[9px] sm:text-xs [@media(max-height:520px)]:text-[10px] font-semibold tracking-[0.1em] uppercase text-[#F5F6F8] truncate">
                             {variant.name}
                           </div>
                         </div>
@@ -782,9 +790,9 @@ export default function App() {
 
         {/* STAGE 3: FLIGHT VAULT & OWNERSHIP KEY EXPERIENCE */}
         {stageMode === 'unboxing' && (
-          <div className="h-full w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 flex flex-col justify-between gap-3 sm:gap-5">
-            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-10">
-              <div className="lg:col-span-7 relative h-full min-h-[190px] max-h-[38dvh] lg:max-h-[72dvh] rounded-lg overflow-hidden border border-white/[0.08] bg-[#050608]">
+          <div className="h-full w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2 sm:py-5 [@media(max-height:520px)]:py-2 flex flex-col justify-center">
+            <div className="flex-1 min-h-0 max-h-full grid grid-cols-1 landscape:grid-cols-12 lg:grid-cols-12 items-center gap-3 sm:gap-6 lg:gap-10">
+              <div className="landscape:col-span-5 lg:col-span-7 relative h-36 sm:h-52 landscape:h-full lg:h-full max-h-[34dvh] landscape:max-h-[76dvh] lg:max-h-[72dvh] rounded-lg overflow-hidden border border-white/[0.08] bg-[#050608]">
                 <ResilientImage
                   src={vaultMode === 'rf' ? RF_SYNC_VAULT_DATA.image : UNBOXING_KIT_DATA.image}
                   alt={vaultMode === 'rf' ? RF_SYNC_VAULT_DATA.alt : UNBOXING_KIT_DATA.alt}
@@ -798,13 +806,13 @@ export default function App() {
                 />
               </div>
 
-              <div className="lg:col-span-5 space-y-3 sm:space-y-4">
+              <div className="landscape:col-span-7 lg:col-span-5 space-y-2.5 sm:space-y-4 [@media(max-height:520px)]:space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#D6C2A3]">
+                    <p className="text-[9px] sm:text-[11px] tracking-[0.22em] uppercase text-[#D6C2A3]">
                       {vaultMode === 'rf' ? RF_SYNC_VAULT_DATA.subhead : UNBOXING_KIT_DATA.subhead}
                     </p>
-                    <h1 className="font-display text-xl sm:text-3xl font-semibold tracking-[0.1em] uppercase text-[#F5F6F8] mt-1">
+                    <h1 className="font-display text-lg sm:text-3xl [@media(max-height:520px)]:text-lg font-semibold tracking-[0.1em] uppercase text-[#F5F6F8] mt-0.5 sm:mt-1">
                       {vaultMode === 'rf' ? RF_SYNC_VAULT_DATA.headline : UNBOXING_KIT_DATA.headline}
                     </h1>
                   </div>
@@ -813,7 +821,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setVaultMode('rf')}
-                      className={`px-3 py-1.5 rounded-md text-[10px] font-display tracking-[0.14em] uppercase cursor-pointer whitespace-nowrap ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md text-[9px] sm:text-[10px] font-display tracking-[0.12em] uppercase cursor-pointer whitespace-nowrap ${
                         vaultMode === 'rf'
                           ? 'btn-raised-primary font-semibold'
                           : 'text-[#9BA1AE] hover:text-[#F5F6F8]'
@@ -824,7 +832,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setVaultMode('box')}
-                      className={`px-3 py-1.5 rounded-md text-[10px] font-display tracking-[0.14em] uppercase cursor-pointer whitespace-nowrap ${
+                      className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md text-[9px] sm:text-[10px] font-display tracking-[0.12em] uppercase cursor-pointer whitespace-nowrap ${
                         vaultMode === 'box'
                           ? 'btn-raised-primary font-semibold'
                           : 'text-[#9BA1AE] hover:text-[#F5F6F8]'
@@ -836,50 +844,50 @@ export default function App() {
                 </div>
 
                 {vaultMode === 'rf' ? (
-                  <div className="space-y-3 border-t border-white/[0.08] pt-3">
-                    <p className="text-xs sm:text-sm text-[#B8BEC9] leading-relaxed">
+                  <div className="space-y-2.5 sm:space-y-3 [@media(max-height:520px)]:space-y-2 border-t border-white/[0.08] pt-2 sm:pt-3">
+                    <p className="text-[11px] sm:text-sm [@media(max-height:520px)]:text-xs text-[#B8BEC9] leading-snug sm:leading-relaxed">
                       {RF_SYNC_VAULT_DATA.description}
                     </p>
 
                     <div className="grid grid-cols-3 gap-2">
-                      <div className="dock-raised rounded-lg p-2.5 sm:p-3 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-[#D6C2A3]">
-                          <Clock className="w-3.5 h-3.5 shrink-0" />
-                          <span>{activeZone.label}</span>
+                      <div className="dock-raised rounded-lg p-2 sm:p-3 [@media(max-height:520px)]:p-1.5 space-y-0.5 sm:space-y-1">
+                        <div className="flex items-center gap-1 text-[9px] sm:text-[10px] tracking-[0.12em] uppercase text-[#D6C2A3]">
+                          <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                          <span className="truncate">{activeZone.label}</span>
                         </div>
-                        <p className="font-display text-xs sm:text-sm font-semibold tabular-nums text-[#F5F6F8]">
+                        <p className="font-display text-[11px] sm:text-sm font-semibold tabular-nums text-[#F5F6F8]">
                           {liveTimeStr}
                         </p>
                       </div>
 
-                      <div className="dock-raised rounded-lg p-2.5 sm:p-3 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-[#D6C2A3]">
-                          <BatteryCharging className="w-3.5 h-3.5 shrink-0" />
+                      <div className="dock-raised rounded-lg p-2 sm:p-3 [@media(max-height:520px)]:p-1.5 space-y-0.5 sm:space-y-1">
+                        <div className="flex items-center gap-1 text-[9px] sm:text-[10px] tracking-[0.12em] uppercase text-[#D6C2A3]">
+                          <BatteryCharging className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                           <span>Power</span>
                         </div>
-                        <p className="font-display text-xs sm:text-sm font-semibold text-[#F5F6F8]">
+                        <p className="font-display text-[11px] sm:text-sm font-semibold text-[#F5F6F8]">
                           {rfAuthenticated ? 'Charging' : 'Ready'}
                         </p>
                       </div>
 
-                      <div className="dock-raised rounded-lg p-2.5 sm:p-3 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-[#D6C2A3]">
-                          <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                      <div className="dock-raised rounded-lg p-2 sm:p-3 [@media(max-height:520px)]:p-1.5 space-y-0.5 sm:space-y-1">
+                        <div className="flex items-center gap-1 text-[9px] sm:text-[10px] tracking-[0.12em] uppercase text-[#D6C2A3]">
+                          <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                           <span>Edition</span>
                         </div>
-                        <p className="font-display text-xs sm:text-sm font-semibold tabular-nums text-[#F5F6F8]">
+                        <p className="font-display text-[11px] sm:text-sm font-semibold tabular-nums text-[#F5F6F8]">
                           {unitFormatted} of {activeVariant.serialTotal}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
                       <button
                         type="button"
                         onClick={handleTriggerProximitySync}
-                        className="btn-raised-primary px-4 py-2 rounded-md text-[10px] sm:text-xs font-semibold tracking-[0.14em] uppercase cursor-pointer inline-flex items-center gap-2 whitespace-nowrap"
+                        className="btn-raised-primary px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-md text-[10px] sm:text-xs font-semibold tracking-[0.14em] uppercase cursor-pointer inline-flex items-center gap-2 whitespace-nowrap"
                       >
-                        <Smartphone className="w-3.5 h-3.5" />
+                        <Smartphone className="w-3.5 h-3.5 shrink-0" />
                         <span>
                           {rfAuthenticated
                             ? `Authenticated · ${activeVariant.name} ${unitFormatted} of ${activeVariant.serialTotal}`
@@ -888,25 +896,25 @@ export default function App() {
                       </button>
 
                       {rfAuthenticated && (
-                        <span className="text-[11px] text-[#D6C2A3] tracking-[0.1em] uppercase">
+                        <span className="text-[10px] sm:text-[11px] text-[#D6C2A3] tracking-[0.1em] uppercase">
                           Time Synchronized · Charging Active
                         </span>
                       )}
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-2.5 border-t border-white/[0.08] pt-3">
+                  <div className="grid grid-cols-1 [@media(orientation:landscape)_and_(max-height:520px)]:grid-cols-2 gap-2 sm:gap-2.5 [@media(max-height:460px)]:gap-1.5 border-t border-white/[0.08] pt-2 sm:pt-3 [@media(max-height:460px)]:pt-1.5">
                     {UNBOXING_KIT_DATA.addons.map((addon) => (
-                      <div key={addon.index} className="space-y-0.5">
-                        <div className="flex items-baseline gap-2.5">
-                          <span className="font-display text-[11px] font-semibold tracking-[0.18em] text-[#D6C2A3]">
+                      <div key={addon.index} className="space-y-0.5 [@media(max-height:460px)]:space-y-0">
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-display text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] text-[#D6C2A3]">
                             {addon.index}
                           </span>
-                          <h2 className="font-display text-xs sm:text-sm font-medium tracking-wide text-[#F5F6F8] uppercase">
+                          <h2 className="font-display text-[11px] sm:text-sm [@media(max-height:460px)]:text-[11px] font-medium tracking-wide text-[#F5F6F8] uppercase">
                             {addon.title}
                           </h2>
                         </div>
-                        <p className="text-[11px] sm:text-xs text-[#A5ACBA] leading-relaxed pl-6">
+                        <p className="text-[10px] sm:text-xs [@media(max-height:460px)]:text-[9.5px] [@media(max-height:460px)]:leading-tight text-[#A5ACBA] leading-snug pl-5 sm:pl-6">
                           {addon.detail}
                         </p>
                       </div>

@@ -169,7 +169,8 @@ export function AtmosphericStage({ accentHex, maskedHalo = false }: AtmosphericS
       renderer.compile(scene, camera);
     }
 
-    const clock = new THREE.Clock();
+    let lastTime = performance.now();
+    const startTime = lastTime;
     let frameId = 0;
     let disposed = false;
 
@@ -196,8 +197,10 @@ export function AtmosphericStage({ accentHex, maskedHalo = false }: AtmosphericS
 
     const tick = () => {
       if (disposed) return;
-      const delta = Math.min(clock.getDelta(), 0.1);
-      const elapsed = clock.getElapsedTime();
+      const now = performance.now();
+      const delta = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+      const elapsed = (now - startTime) / 1000;
 
       _targetColor.set(accentRef.current);
       _currentColor.lerp(_targetColor, 1 - Math.exp(-3 * delta));
