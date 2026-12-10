@@ -1,0 +1,6 @@
+{
+  "name": "Moon Watch Ultra 3",
+  "description": "One-of-a-kind 49mm Grade 5 Titanium mechanical wristwatch built to Ultra Gen 3 proportions. Solid closed analog moonphase dial, Swiss ETA automatic movement, and sapphire exhibition back window.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

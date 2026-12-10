@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>/og-banner.jpg</image:loc>
+      <image:title>ASTRAEON Grade 5 Titanium Interlock Slide-Lock Buckle and Grooved Silicone Strap</image:title>
+      <image:caption>ASTRAEON 49mm Grade 5 Titanium timepiece with interlocking slide-lock clasp and luminous upper-grooved dual-tone silicone strap.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>/favicon.jpg</image:loc>
+      <image:title>ASTRAEON Orbital Emblem</image:title>
+      <image:caption>ASTRAEON brushed titanium star-arc horological crest.</image:caption>
+    </image:image>
+  </url>
+</urlset>
